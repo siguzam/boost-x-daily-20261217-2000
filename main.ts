@@ -31,6 +31,11 @@ if (new Set(parsed.posts).size !== parsed.posts.length) {
   console.error('POSTS.json posts must all be different');
   process.exit(1);
 }
+const statusIds = (parsed.posts as string[]).map((post) => post.split('/status/')[1]);
+if (new Set(statusIds).size !== statusIds.length) {
+  console.error('POSTS.json must name each post once, by its status id');
+  process.exit(1);
+}
 
 mkdirSync(outputDir, { recursive: true });
 copyFileSync(source, join(outputDir, 'POSTS.json'));
